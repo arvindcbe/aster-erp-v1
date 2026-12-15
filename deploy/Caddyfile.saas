@@ -1,0 +1,16 @@
+*.{$ASTER_SAAS_ROOT_DOMAIN} {
+  encode zstd gzip
+
+  tls {
+    dns cloudflare {$CADDY_DNS_API_TOKEN}
+  }
+
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "same-origin"
+  }
+
+  reverse_proxy app:3000
+}

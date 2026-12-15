@@ -1,0 +1,36 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+
+# Secrets & environment files (never commit per Agents.md)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+secrets/
+
+# Runtime & customer data
+runtime/
+storage/
+uploads/
+/var/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Test & coverage artifacts
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
