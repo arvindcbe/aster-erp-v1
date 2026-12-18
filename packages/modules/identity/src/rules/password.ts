@@ -1,4 +1,4 @@
-import { Algorithm, hash, verify } from '@node-rs/argon2';
+import { hash, verify } from '@node-rs/argon2';
 import { ValidationError } from '@aster/core';
 
 const COMMON_BREACHED_PASSWORDS = new Set([
@@ -29,7 +29,7 @@ export function validatePasswordPolicy(password: string): void {
 export async function hashPassword(password: string): Promise<string> {
   validatePasswordPolicy(password);
   return hash(password, {
-    algorithm: Algorithm.Argon2id,
+    algorithm: 2, // Argon2id
     memoryCost: 19456,
     timeCost: 2,
     parallelism: 1,

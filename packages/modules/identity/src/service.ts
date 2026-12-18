@@ -119,7 +119,7 @@ export class IdentityService {
         throw new ForbiddenError('No active membership for this workspace');
       }
 
-      const totp = await repo.getTotp(client, user.id);
+      const totp = await repo.getUserTotp(client, user.id);
       const needsMfa = requiresMfa(selected.roles) || Boolean(totp?.confirmedAt);
 
       if (needsMfa) {
@@ -196,7 +196,7 @@ export class IdentityService {
         throw new UnauthorizedError('Invalid or expired MFA challenge');
       }
 
-      const totp = await repo.getTotp(client, input.userId);
+      const totp = await repo.getUserTotp(client, input.userId);
       if (!totp || !totp.confirmedAt) {
         throw new ForbiddenError('TOTP MFA must be enrolled before login');
       }
@@ -300,7 +300,7 @@ export class IdentityService {
 
   async confirmTotp(userId: string, code: string): Promise<{ recoveryCodes: string[] }> {
     return withAuthTx(this.authPool, async (_tx, client) => {
-      const totp = await repo.getTotp(client, userId);
+      const totp = await repo.getUserTotp(client, userId);
       if (!totp) throw new ValidationError('TOTP setup has not been started');
 
       const secret = decryptSecret(totp.secretEnc, this.config.masterKeyBase64);
@@ -330,7 +330,7 @@ export class IdentityService {
     ip?: string;
   }): Promise<{ strongAuthAt: Date }> {
     return withAuthTx(this.authPool, async (_tx, client) => {
-      const totp = await repo.getTotp(client, input.userId);
+      const totp = await repo.getUserTotp(client, input.userId);
       if (totp?.confirmedAt) {
         if (!input.totpCode) {
           throw new ValidationError('TOTP code is required for step-up authentication');
