@@ -30,7 +30,7 @@ COPY packages/modules/files/package.json packages/modules/files/
 COPY packages/plugins/storage-fs/package.json packages/plugins/storage-fs/
 COPY packages/plugins/storage-s3/package.json packages/plugins/storage-s3/
 
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --no-frozen-lockfile
 
 COPY . .
 RUN pnpm build
