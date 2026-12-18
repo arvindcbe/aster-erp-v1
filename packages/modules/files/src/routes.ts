@@ -1,3 +1,5 @@
+import '@fastify/multipart';
+import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { UnauthorizedError, ValidationError, type TenantContext } from '@aster/core';
