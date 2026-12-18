@@ -16,7 +16,7 @@ RUN ARCH=$(uname -m) \
   && mv "/tmp/typst-${TARGET}/typst" /usr/local/bin/typst \
   && chmod +x /usr/local/bin/typst \
   && rm -rf /tmp/typst*
-
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml tsconfig.base.json ./
 WORKDIR /app
 COPY package.json pnpm-workspace.yaml tsconfig.base.json ./
 COPY apps/server/package.json apps/server/
