@@ -90,10 +90,10 @@ export async function verifyAuditChain(
     if (expectedPrev !== null && (!row.prev_hash || !row.prev_hash.equals(expectedPrev))) {
       return { valid: false, checkedRows: res.rows.length, brokenAtId: row.id };
     }
-    const computed = createHash('sha256')
-      .update(expectedPrev ?? Buffer.alloc(0))
-      .update(Buffer.from(row.expected_input, 'utf8'))
-      .digest();
+    const hash = createHash('sha256');
+    hash.update(expectedPrev ?? Buffer.alloc(0));
+    hash.update(Buffer.from(row.expected_input, 'utf8'));
+    const computed: Buffer = hash.digest();
     if (!computed.equals(row.row_hash)) {
       return { valid: false, checkedRows: res.rows.length, brokenAtId: row.id };
     }
