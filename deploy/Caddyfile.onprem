@@ -3,9 +3,11 @@
 {$ASTER_DOMAIN} {
   encode zstd gzip
 
-  tls {
-    dns cloudflare {$CADDY_DNS_API_TOKEN}
-  }
+#  tls {
+#    dns cloudflare {$CADDY_DNS_API_TOKEN}
+#  }
+
+  tls internal
 
   header {
     Strict-Transport-Security "max-age=31536000; includeSubDomains"
